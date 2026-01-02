@@ -1,0 +1,29 @@
+{
+  "name": "lyntx-platform",
+  "version": "1.0.0",
+  "description": "AI-Native Data Intelligence Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && uvicorn main:app --reload --port 8000",
+    "dev:frontend": "cd frontend && next dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && next build",
+    "build:backend": "cd backend && pip install -r requirements.txt",
+    "start": "npm run start:backend",
+    "start:backend": "cd backend && uvicorn main:app --host 0.0.0.0 --port 8000",
+    "setup": "npm run setup:backend && npm run setup:frontend",
+    "setup:backend": "cd backend && python -m venv venv && . venv/bin/activate && pip install -r requirements.txt",
+    "setup:frontend": "cd frontend && npm install",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "gcp:deploy": "gcloud run deploy lyntx-backend --source ./backend --region asia-south1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "python": ">=3.10.0"
+  }
+}

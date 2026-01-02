@@ -1,0 +1,73 @@
+# Core Framework
+fastapi==0.115.5
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.19
+
+# Database
+asyncpg==0.30.0
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
+
+# Google Cloud
+google-cloud-alloydb-connector==1.5.0
+google-cloud-secret-manager==2.22.0
+google-cloud-monitoring==2.24.0
+google-cloud-logging==3.12.0
+google-cloud-storage==2.19.0
+google-cloud-bigquery==3.27.0
+google-cloud-aiplatform==1.76.0
+db-dtypes==1.2.0
+
+# Redis
+redis==5.2.1
+aioredis==2.0.1
+hiredis==3.0.0
+
+# Authentication
+supertokens-python==0.26.2
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# AI/ML
+langchain==0.3.17
+langchain-google-vertexai==2.0.14
+openai==1.59.0
+tiktoken==0.8.0
+numpy==2.2.1
+pgvector==0.3.7
+
+# Connectors
+airbyte-cdk==0.52.0
+
+# API and Validation
+httpx==0.28.1
+email-validator==2.2.0
+python-dateutil==2.9.0.post0
+
+# Monitoring and Logging
+prometheus-client==0.21.1
+structlog==24.5.0
+sentry-sdk[fastapi]==2.20.0
+
+# Utils
+python-dotenv==1.0.1
+pyyaml==6.0.2
+click==8.1.8
+rich==13.10.0
+tenacity==9.0.0
+
+# Testing
+pytest==8.3.5
+pytest-asyncio==0.25.2
+pytest-cov==6.0.0
+black==24.12.0
+flake8==7.1.1
+mypy==1.14.1
+
+# Production
+gunicorn==24.0.0
+gevent==25.1.0
+grpcio==1.69.0

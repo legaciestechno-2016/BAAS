@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Get LyntX Connection Information
+
+# Colors
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+echo -e "${BLUE}🚀 LyntX Production Database Information${NC}"
+echo "=========================================="
+echo ""
+echo -e "${GREEN}✅ ALLOYDB IS LIVE!${NC}"
+echo ""
+echo "Cluster: lyntx-cluster-prod"
+echo "Instance: lyntx-primary"
+echo "IP Address: 10.29.0.2 (Private VPC)"
+echo "Database: postgres"
+echo "Username: postgres"
+echo "Password: LyntX2026Prod!"
+echo ""
+echo -e "${YELLOW}Connection String (from within VPC):${NC}"
+echo "postgresql://postgres:LyntX2026Prod!@10.29.0.2:5432/postgres"
+echo ""
+echo -e "${YELLOW}To connect from your local machine:${NC}"
+echo "1. Use AlloyDB Auth Proxy:"
+echo "   gcloud alloydb instances describe lyntx-primary \\"
+echo "     --cluster=lyntx-cluster-prod \\"
+echo "     --region=asia-south1 \\"
+echo "     --project=bright-voltage-473106-k0"
+echo ""
+echo "2. Or use Cloud SQL Proxy (recommended):"
+echo "   # Install proxy first:"
+echo "   curl -o alloydb-auth-proxy https://storage.googleapis.com/alloydb-auth-proxy/v1.11.1/alloydb-auth-proxy.darwin.arm64"
+echo "   chmod +x alloydb-auth-proxy"
+echo "   "
+echo "   # Run proxy:"
+echo "   ./alloydb-auth-proxy \\"
+echo "     'projects/bright-voltage-473106-k0/locations/asia-south1/clusters/lyntx-cluster-prod/instances/lyntx-primary' \\"
+echo "     --port 5432"
+echo ""
+echo "   # Then connect locally:"
+echo "   psql 'postgresql://postgres:LyntX2026Prod!@localhost:5432/postgres'"
+echo ""
+echo -e "${GREEN}View in Google Cloud Console:${NC}"
+echo "https://console.cloud.google.com/alloydb/clusters/lyntx-cluster-prod/instances/lyntx-primary?project=bright-voltage-473106-k0"
+echo ""
+echo -e "${YELLOW}Next Steps:${NC}"
+echo "1. Download AlloyDB Auth Proxy to connect locally"
+echo "2. Create your first database with the API"
+echo "3. Deploy the API using Cloud Run (optional)"
+echo ""
+echo -e "${GREEN}🎉 Your production database is ready!${NC}"
+echo "=========================================="

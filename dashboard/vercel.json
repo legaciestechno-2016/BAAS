@@ -1,0 +1,44 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "installCommand": "npm ci --legacy-peer-deps",
+  "env": {
+    "NEXT_PUBLIC_API_URL": "https://lyntx-api-1076381664461.asia-south1.run.app",
+    "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_YWJsZS1ncmlmZm9uLTIzLmNsZXJrLmFjY291bnRzLmRldiQ"
+  },
+  "build": {
+    "env": {
+      "CLERK_SECRET_KEY": "@clerk-secret-key"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    }
+  ],
+  "regions": ["sin1", "hnd1", "syd1"],
+  "functions": {
+    "app/api/*": {
+      "maxDuration": 30
+    }
+  }
+}
